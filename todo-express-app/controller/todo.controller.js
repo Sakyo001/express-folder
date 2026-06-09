@@ -25,11 +25,11 @@ const getTodo = (req, res) => {
 };
 
 const createTodo = (req, res) => {
-  const {title} = req.body;
+  const { title } = req.body;
 
-  if(title){
-    return res.status(401).json({
-      message: "Title is required"
+  if (!title) {
+    return res.status(400).json({
+      message: "Title is required",
     });
   }
 
@@ -41,8 +41,9 @@ const createTodo = (req, res) => {
 
   todos.push(newTodo);
 
-  res.status(201).json(newTodo);
+  console.log("CREATE TODO HIT");
 
+  res.status(201).json(newTodo);
 };
 
 const updateTodo = (req, res) => {
